@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-asa-deep: #352119;
+    --color-asa-dark: #493025;
+    --color-asa-warm: #72503A;
+    --color-asa-cream: #F3EBDD;
+    --color-asa-ivory: #FCF9F3;
+    --color-asa-gold: #C5A46D;
+    --color-asa-light-gold: #E0C995;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #FCF9F3;
+        color: #352119;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+}
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+.rich-content p {
+    margin-bottom: 0.75rem;
+}
+.rich-content strong,
+.rich-content b {
+    font-weight: 700;
+}
+.rich-content em,
+.rich-content i {
+    font-style: italic;
+}
+.rich-content u {
+    text-decoration: underline;
+}
+.rich-content s {
+    text-decoration: line-through;
+}
+.rich-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+.rich-content ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+.rich-content a {
+    color: #78350F;
+    text-decoration: underline;
+}
+.rich-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    margin: 1rem 0;
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="asaBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E2723"/>
+      <stop offset="100%" stop-color="#6D4C41"/>
+    </linearGradient>
+    <linearGradient id="asaGold" x1="25" y1="20" x2="95" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#asaBg)"/>
+  <rect x="10" y="10" width="100" height="100" rx="24" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+  <path d="M60 22L88 86H74L67.5 70H52.5L46 86H32L60 22Z" fill="url(#asaGold)"/>
+  <path d="M60 40L55.2 57H64.8L60 40Z" fill="#3E2723"/>
+  <circle cx="60" cy="95" r="5" fill="#D97706"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E2723"/>
+      <stop offset="55%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#8D6E63"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <circle cx="640" cy="110" r="140" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="150" cy="400" r="180" fill="rgba(217,119,6,0.12)"/>
+  <rect x="64" y="64" width="672" height="372" rx="24" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="rgba(255,255,255,0.04)"/>
+  <text x="400" y="235" text-anchor="middle" fill="#FDE68A" font-family="Arial, sans-serif" font-size="36" font-weight="bold">HIMA ASA</text>
+  <text x="400" y="280" text-anchor="middle" fill="#EFEBE9" font-family="Arial, sans-serif" font-size="20">Himpunan Mahasiswa Akuntansi</text>
+</svg>

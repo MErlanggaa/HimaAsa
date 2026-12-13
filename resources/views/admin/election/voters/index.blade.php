@@ -1,0 +1,245 @@
+@extends('layouts.admin')
+
+@section('title', 'Database Pemilih — Admin HIMA ASA')
+@section('page_title', 'Manajemen Database Pemilih (DPT)')
+
+@section('content')
+    @if(session('import_result'))
+        @php $imp = session('import_result'); @endphp
+        @if(!empty($imp['errors']))
+            <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-slate-300 text-xs space-y-1 max-h-40 overflow-y-auto">
+                <p class="font-bold text-slate-800">Catatan Baris Import ({{ count($imp['errors']) }} catatan):</p>
+                <ul class="list-disc list-inside text-slate-600">
+                    @foreach(array_slice($imp['errors'], 0, 20) as $err)
+                        <li>{{ $err }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    @endif
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <form method="GET" class="flex flex-wrap items-center gap-2">
+            <select name="period_id" onchange="this.form.submit()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                @foreach($periods as $p)
+                    <option value="{{ $p->id }}" @selected($selectedPeriod?->id === $p->id)>{{ $p->title }}</option>
+                @endforeach
+            </select>
+        </form>
+
+        @if($selectedPeriod)
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-modal-open="modal-import-voters" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 cursor-pointer">
+                    Import Excel / CSV
+                </button>
+                <button type="button" data-modal-open="modal-add-voter" class="px-4 py-2 rounded-xl bg-[#3E2723] text-white text-xs font-bold hover:bg-[#5D4037] cursor-pointer">
+                    + Tambah Pemilih
+                </button>
+                <a href="{{ route('admin.election.voters.export', ['period_id' => $selectedPeriod->id, 'format' => 'xlsx']) }}"
+                   class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-[#FAF7F2]">
+                    Export XLSX
+                </a>
+                <a href="{{ route('admin.election.voters.export', ['period_id' => $selectedPeriod->id, 'format' => 'csv']) }}"
+                   class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-[#FAF7F2]">
+                    Export CSV
+                </a>
+            </div>
+        @endif
+    </div>
+
+    @if($selectedPeriod)
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Total Terdaftar</p>
+                <p class="text-2xl font-extrabold text-[#3E2723]">{{ $summary['total'] }}</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Memenuhi Syarat</p>
+                <p class="text-2xl font-extrabold text-[#78350F]">{{ $summary['eligible'] }}</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4">
+                <p class="text-xs text-slate-500">Sudah Voting</p>
+                <p class="text-2xl font-extrabold text-emerald-700">{{ $summary['voted'] }}</p>
+            </div>
+        </div>
+
+        <form method="GET" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3">
+            <input type="hidden" name="period_id" value="{{ $selectedPeriod->id }}">
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari NIM, nama, atau prodi..." class="flex-1 min-w-52 rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            <select name="eligibility" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="">Semua Kelayakan</option>
+                <option value="eligible" @selected(request('eligibility') === 'eligible')>Memenuhi Syarat</option>
+                <option value="ineligible" @selected(request('eligibility') === 'ineligible')>Tidak Memenuhi Syarat</option>
+            </select>
+            <select name="vote_status" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="">Semua Status Voting</option>
+                <option value="voted" @selected(request('vote_status') === 'voted')>Sudah Memilih</option>
+                <option value="not_voted" @selected(request('vote_status') === 'not_voted')>Belum Memilih</option>
+            </select>
+            <select name="verification" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="">Semua Verifikasi</option>
+                <option value="pending" @selected(request('verification') === 'pending')>Belum Verifikasi</option>
+                <option value="identity_verified" @selected(request('verification') === 'identity_verified')>Terverifikasi Data</option>
+            </select>
+            <select name="per_page" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                @foreach([25, 50, 100, 200] as $pp)
+                    <option value="{{ $pp }}" @selected(request('per_page', 50) == $pp)>{{ $pp }} / hal</option>
+                @endforeach
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#3E2723] text-white text-sm font-bold">Cari</button>
+        </form>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-[#FAF7F2] text-xs uppercase text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="px-4 py-3">NIM</th>
+                        <th class="px-4 py-3">Nama</th>
+                        <th class="px-4 py-3">Program Studi</th>
+                        <th class="px-4 py-3">Status Verifikasi</th>
+                        <th class="px-4 py-3">Status Voting</th>
+                        <th class="px-4 py-3 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($voters as $voter)
+                        <tr>
+                            <td class="px-4 py-3 font-mono font-bold text-[#3E2723]">{{ $voter->nim }}</td>
+                            <td class="px-4 py-3">
+                                <p class="font-semibold">{{ $voter->name }}</p>
+                                <p class="text-[11px] text-slate-500">{{ $voter->batch_year ? 'Angkatan ' . $voter->batch_year : '-' }}</p>
+                            </td>
+                            <td class="px-4 py-3">{{ $voter->study_program }}</td>
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $voter->verification_status === 'pending' ? 'bg-slate-100 text-slate-600' : 'bg-blue-100 text-blue-800' }}">
+                                    {{ match($voter->verification_status) {
+                                        'otp_verified' => 'Terverifikasi OTP',
+                                        'panitia_verified' => 'Terverifikasi Panitia',
+                                        'suspended' => 'Ditangguhkan',
+                                        default => 'Belum Verifikasi',
+                                    } }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                @if($voter->has_voted)
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Sudah Memilih</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Belum Memilih</span>
+                                @endif
+                            </td>
+                            <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                                <button type="button" data-modal-open="modal-edit-{{ $voter->id }}" class="text-[#78350F] font-semibold hover:underline text-xs cursor-pointer">Edit</button>
+                                @if(! $voter->has_voted)
+                                    <form action="{{ route('admin.election.voters.destroy', $voter) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pemilih ini?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="text-rose-600 font-semibold hover:underline text-xs cursor-pointer">Hapus</button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">Belum ada data pemilih pada filter ini.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div>{{ $voters->links() }}</div>
+
+        {{-- Modals per voter for Edit & Alternative Token --}}
+        @foreach($voters as $voter)
+            <div id="modal-edit-{{ $voter->id }}" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">
+                <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-extrabold text-[#3E2723]">Edit Pemilih: {{ $voter->nim }}</h3>
+                        <button type="button" data-modal-close="modal-edit-{{ $voter->id }}" class="text-slate-500">✕</button>
+                    </div>
+                    <form action="{{ route('admin.election.voters.update', $voter) }}" method="POST" class="space-y-3">
+                        @csrf @method('PUT')
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold mb-1">NIM</label>
+                                <input type="text" name="nim" required value="{{ $voter->nim }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1">Angkatan</label>
+                                <input type="text" name="batch_year" value="{{ $voter->batch_year }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Nama Lengkap</label>
+                            <input type="text" name="name" required value="{{ $voter->name }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Program Studi</label>
+                            <input type="text" name="study_program" required value="{{ $voter->study_program }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Email (Opsional)</label>
+                            <input type="email" name="email" value="{{ $voter->email }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#3E2723] text-white font-bold text-sm">Simpan Perubahan</button>
+                    </form>
+                </div>
+            </div>
+
+        @endforeach
+
+        {{-- Add Voter Modal --}}
+        <div id="modal-add-voter" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-extrabold text-[#3E2723]">Tambah Pemilih Manual</h3>
+                    <button type="button" data-modal-close="modal-add-voter" class="text-slate-500">✕</button>
+                </div>
+                <form action="{{ route('admin.election.voters.store') }}" method="POST" class="space-y-3">
+                    @csrf
+                    <input type="hidden" name="election_period_id" value="{{ $selectedPeriod->id }}">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">NIM</label>
+                            <input type="text" name="nim" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Angkatan</label>
+                            <input type="text" name="batch_year" placeholder="2024" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Nama Lengkap</label>
+                        <input type="text" name="name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Program Studi</label>
+                        <input type="text" name="study_program" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Email (Opsional)</label>
+                        <input type="email" name="email" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#3E2723] text-white font-bold text-sm">Simpan Pemilih</button>
+                </form>
+            </div>
+        </div>
+
+        {{-- Import Excel / CSV Modal --}}
+        <div id="modal-import-voters" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-extrabold text-[#3E2723]">Import Database Pemilih (Excel / CSV)</h3>
+                    <button type="button" data-modal-close="modal-import-voters" class="text-slate-500">✕</button>
+                </div>
+                <p class="text-xs text-slate-600">
+                    Unggah file <strong>.xlsx</strong> atau <strong>.csv</strong> dengan kolom: <code>nim, nama_lengkap, program_studi, angkatan, email, status_kelayakan</code>. NIM duplikat otomatis dideteksi dan dilewati.
+                </p>
+                <a href="{{ route('admin.election.voters.template') }}" class="inline-block text-xs font-bold text-[#78350F] hover:underline">↓ Unduh Template CSV Contoh</a>
+                <form action="{{ route('admin.election.voters.import') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    <input type="hidden" name="election_period_id" value="{{ $selectedPeriod->id }}">
+                    <input type="file" name="file" required accept=".xlsx,.csv,.txt" class="w-full text-sm border border-slate-300 rounded-xl p-2">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm">Proses Import</button>
+                </form>
+            </div>
+        </div>
+    @endif
+@endsection

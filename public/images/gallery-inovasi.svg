@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4E342E"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <path d="M0 360 Q220 260 440 340 T800 300 L800 500 L0 500 Z" fill="rgba(253,230,138,0.14)"/>
+  <text x="400" y="230" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="bold">HIMA ASA</text>
+  <text x="400" y="275" text-anchor="middle" fill="#FDE68A" font-family="Arial, sans-serif" font-size="20">Dokumentasi Kegiatan Akuntansi</text>
+</svg>

@@ -63,10 +63,12 @@
                     <div class="text-sm text-[#493025] leading-relaxed rich-content">{!! $candidate->mission !!}</div>
                 </div>
 
-                <div>
-                    <h3 class="font-display text-lg font-extrabold text-[#352119] mb-2">Program Kerja Unggulan</h3>
-                    <div class="text-sm text-[#493025] leading-relaxed rich-content">{!! $candidate->work_programs !!}</div>
-                </div>
+                @if(filled(trim(strip_tags((string) $candidate->work_programs))))
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-[#352119] mb-2">Program Kerja Unggulan</h3>
+                        <div class="text-sm text-[#493025] leading-relaxed rich-content">{!! $candidate->work_programs !!}</div>
+                    </div>
+                @endif
             </div>
         </div>
     </section>

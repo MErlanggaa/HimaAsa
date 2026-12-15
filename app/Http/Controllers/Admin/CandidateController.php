@@ -146,9 +146,13 @@ class CandidateController extends Controller
             'chair_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
             'vision' => ['required', 'string'],
             'mission' => ['required', 'string'],
-            'work_programs' => ['required', 'string'],
+            'work_programs' => ['nullable', 'string'],
             'biography' => ['nullable', 'string'],
         ]);
+
+        if (trim(strip_tags((string) ($validated['work_programs'] ?? ''))) === '') {
+            $validated['work_programs'] = '';
+        }
 
         unset($validated['chair_photo']);
 

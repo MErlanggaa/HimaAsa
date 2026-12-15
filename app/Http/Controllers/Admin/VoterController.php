@@ -188,6 +188,33 @@ class VoterController extends Controller
         return back()->with('success', 'Data pemilih berhasil dihapus.');
     }
 
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'voter_ids' => ['required', 'array', 'min:1'],
+            'voter_ids.*' => ['integer', 'exists:voters,id'],
+        ]);
+
+        $ids = collect($validated['voter_ids'])->unique()->values();
+        $deletableCount = Voter::whereIn('id', $ids)->where('has_voted', false)->count();
+        $skippedCount = $ids->count() - $deletableCount;
+
+        if ($deletableCount === 0) {
+            return back()->withErrors([
+                'voter' => 'Tidak ada pemilih yang dapat dihapus karena seluruh data terpilih sudah memberikan suara.',
+            ]);
+        }
+
+        Voter::whereIn('id', $ids)->where('has_voted', false)->delete();
+
+        $message = "{$deletableCount} data pemilih berhasil dihapus.";
+        if ($skippedCount > 0) {
+            $message .= " ({$skippedCount} pemilih yang sudah memilih dilewati.)";
+        }
+
+        return back()->with('success', $message);
+    }
+
     public function import(Request $request): RedirectResponse
     {
         $validated = $request->validate([

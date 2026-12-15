@@ -139,6 +139,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 Route::get('/pemilih', [VoterController::class, 'index'])->name('voters.index');
                 Route::post('/pemilih', [VoterController::class, 'store'])->name('voters.store');
                 Route::put('/pemilih/{voter}', [VoterController::class, 'update'])->name('voters.update');
+                Route::delete('/pemilih/hapus-massal', [VoterController::class, 'bulkDestroy'])->name('voters.bulk-destroy');
                 Route::delete('/pemilih/{voter}', [VoterController::class, 'destroy'])->name('voters.destroy');
                 Route::post('/pemilih/import', [VoterController::class, 'import'])->name('voters.import');
                 Route::get('/pemilih/export', [VoterController::class, 'export'])->name('voters.export');

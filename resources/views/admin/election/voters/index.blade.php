@@ -96,10 +96,27 @@
             <button type="submit" class="px-4 py-2 rounded-xl bg-[#3E2723] text-white text-sm font-bold">Cari</button>
         </form>
 
+        <div id="voters-bulk-bar" class="hidden bg-[#FAF7F2] border border-[#C5A46D]/50 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm font-semibold text-[#3E2723]">
+                <span id="voters-selected-count">0</span> pemilih dipilih
+            </p>
+            <div class="flex items-center gap-2">
+                <button type="button" id="voters-clear-selection" class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                    Batal Pilih
+                </button>
+                <button type="button" id="voters-open-bulk-delete" class="px-4 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer">
+                    Hapus Terpilih
+                </button>
+            </div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-[#FAF7F2] text-xs uppercase text-slate-500 border-b border-slate-200">
                     <tr>
+                        <th class="px-4 py-3 w-10">
+                            <input type="checkbox" id="select-all-voters" aria-label="Pilih semua pemilih" class="rounded border-slate-300 cursor-pointer">
+                        </th>
                         <th class="px-4 py-3">NIM / NIDN</th>
                         <th class="px-4 py-3">Nama</th>
                         <th class="px-4 py-3">Program Studi</th>
@@ -111,6 +128,13 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($voters as $voter)
                         <tr>
+                            <td class="px-4 py-3">
+                                @if(! $voter->has_voted)
+                                    <input type="checkbox" value="{{ $voter->id }}" class="voter-checkbox rounded border-slate-300 cursor-pointer" aria-label="Pilih {{ $voter->name }}">
+                                @else
+                                    <input type="checkbox" disabled title="Pemilih yang sudah voting tidak dapat dihapus" class="rounded border-slate-200 opacity-40 cursor-not-allowed">
+                                @endif
+                            </td>
                             <td class="px-4 py-3 font-mono font-bold text-[#3E2723]">{{ $voter->nim }}</td>
                             <td class="px-4 py-3">
                                 <p class="font-semibold">{{ $voter->name }}</p>
@@ -208,6 +232,84 @@
             </div>
 
         @endforeach
+
+        {{-- Bulk Delete Confirmation Modal --}}
+        <div id="modal-bulk-delete-voters" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-extrabold text-[#3E2723]">Hapus Pemilih Terpilih?</h3>
+                    <button type="button" data-modal-close="modal-bulk-delete-voters" class="text-slate-500 cursor-pointer">✕</button>
+                </div>
+                <p class="text-sm text-slate-600">
+                    Sebanyak <strong id="modal-bulk-delete-count">0</strong> data pemilih yang dipilih akan dihapus permanen dari periode ini.
+                </p>
+                <form id="bulk-delete-voters-form" action="{{ route('admin.election.voters.bulk-destroy') }}" method="POST" class="flex items-center justify-end gap-2 pt-2">
+                    @csrf
+                    @method('DELETE')
+                    <div id="bulk-delete-hidden-inputs"></div>
+                    <button type="button" data-modal-close="modal-bulk-delete-voters" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 cursor-pointer">
+                        Ya, Hapus Semua
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const selectAll = document.getElementById('select-all-voters');
+                const checkboxes = Array.from(document.querySelectorAll('.voter-checkbox'));
+                const bulkBar = document.getElementById('voters-bulk-bar');
+                const selectedCountEl = document.getElementById('voters-selected-count');
+                const clearBtn = document.getElementById('voters-clear-selection');
+                const openModalBtn = document.getElementById('voters-open-bulk-delete');
+                const modal = document.getElementById('modal-bulk-delete-voters');
+                const modalCountEl = document.getElementById('modal-bulk-delete-count');
+                const hiddenInputs = document.getElementById('bulk-delete-hidden-inputs');
+
+                if (!bulkBar || !checkboxes.length) return;
+
+                const syncSelection = () => {
+                    const selected = checkboxes.filter((cb) => cb.checked);
+                    selectedCountEl.textContent = selected.length;
+                    bulkBar.classList.toggle('hidden', selected.length === 0);
+                    if (selectAll) {
+                        selectAll.checked = selected.length > 0 && selected.length === checkboxes.length;
+                        selectAll.indeterminate = selected.length > 0 && selected.length < checkboxes.length;
+                    }
+                };
+
+                selectAll?.addEventListener('change', () => {
+                    checkboxes.forEach((cb) => { cb.checked = selectAll.checked; });
+                    syncSelection();
+                });
+
+                checkboxes.forEach((cb) => cb.addEventListener('change', syncSelection));
+
+                clearBtn?.addEventListener('click', () => {
+                    checkboxes.forEach((cb) => { cb.checked = false; });
+                    syncSelection();
+                });
+
+                openModalBtn?.addEventListener('click', () => {
+                    const selected = checkboxes.filter((cb) => cb.checked);
+                    if (!selected.length) return;
+                    hiddenInputs.innerHTML = '';
+                    selected.forEach((cb) => {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = 'voter_ids[]';
+                        input.value = cb.value;
+                        hiddenInputs.appendChild(input);
+                    });
+                    modalCountEl.textContent = selected.length;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                });
+            });
+        </script>
 
         {{-- Add Voter Modal --}}
         <div id="modal-add-voter" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">

@@ -3,39 +3,39 @@
 @section('title', 'Divisi Organisasi — ' . ($orgSettings['org_name'] ?? 'HIMA ASA'))
 
 @section('content')
-    <section class="bg-[#352119] text-white py-10 border-b border-[#C5A46D]/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-[#E0C995]">Pilar Organisasi</p>
-            <h1 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">Divisi HIMA ASA</h1>
-            <p class="text-[#F3EBDD]/80 text-sm mt-1.5 max-w-2xl">Bidang gerak, fokus program, dan jajaran pengurus di setiap divisi.</p>
-        </div>
-    </section>
+    <x-page-header
+        eyebrow="Pilar Organisasi"
+        title="Divisi HIMA ASA"
+        description="Bidang gerak, fokus program, dan jajaran pengurus di setiap divisi."
+    />
 
-    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="divide-y divide-[#C5A46D]/30 border-y border-[#C5A46D]/30 bg-white rounded-2xl">
-            @foreach($divisions as $idx => $division)
-                <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="flex items-start gap-5">
-                        <span class="font-mono text-sm font-bold text-[#C5A46D] pt-1">0{{ $idx + 1 }}</span>
-                        <div class="space-y-2">
-                            <h2 class="font-display text-xl font-extrabold text-[#352119]">{{ $division->name }}</h2>
+    <section class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        @if($divisions->isEmpty())
+            <p class="text-center text-[#72503A] py-12">Data akan segera diupdate.</p>
+        @else
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($divisions as $idx => $division)
+                    <a href="{{ route('divisions.show', $division) }}" class="group bg-white rounded-3xl border-2 border-[#352119]/20 p-7 flex flex-col justify-between hover:border-[#352119] hover:shadow-[6px_6px_0px_0px_#352119] hover:-translate-y-1 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <span class="w-10 h-10 rounded-2xl bg-[#352119] text-[#E0C995] font-mono text-xs font-extrabold flex items-center justify-center">
+                                    0{{ $idx + 1 }}
+                                </span>
+                                <span class="text-xs font-bold text-[#72503A]">{{ $division->members_count }} Anggota · {{ $division->work_programs_count }} Proker</span>
+                            </div>
+                            <h2 class="font-display text-xl font-extrabold text-[#352119] group-hover:text-[#72503A] transition">{{ $division->name }}</h2>
                             @if($division->tagline)
-                                <p class="text-xs font-bold text-[#72503A]">{{ $division->tagline }}</p>
+                                <p class="text-xs font-bold text-[#72503A] mt-1">{{ $division->tagline }}</p>
                             @endif
-                            <p class="text-sm text-[#493025]/85 max-w-3xl leading-relaxed">{{ $division->description }}</p>
+                            <p class="text-sm text-[#493025]/85 mt-3 leading-relaxed line-clamp-3">{{ $division->description }}</p>
                         </div>
-                    </div>
-
-                    <div class="flex items-center gap-6 shrink-0 pl-9 lg:pl-0">
-                        <div class="text-xs text-[#72503A] font-semibold">
-                            <span>{{ $division->members_count }} Anggota</span> · <span>{{ $division->work_programs_count }} Proker</span>
+                        <div class="mt-6 pt-4 border-t border-[#F3EBDD] flex items-center justify-between text-xs font-extrabold text-[#352119]">
+                            <span>Detail Divisi</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-[#72503A] group-hover:translate-x-1 transition"></i>
                         </div>
-                        <a href="{{ route('divisions.show', $division) }}" class="px-4 py-2 rounded-xl bg-[#352119] text-[#FCF9F3] text-xs font-bold hover:bg-[#493025] transition whitespace-nowrap">
-                            Detail Divisi
-                        </a>
-                    </div>
-                </div>
-            @endforeach
-        </div>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </section>
 @endsection

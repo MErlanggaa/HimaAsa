@@ -362,7 +362,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 10. Candidates
+        // 10. Candidates (Calon Ketua HIMA ASA)
         $candidatesData = [
             [
                 'order_number' => 1,
@@ -370,13 +370,10 @@ class DatabaseSeeder extends Seeder
                 'chair_name' => 'Ardian Kusuma',
                 'chair_nim' => '2401001',
                 'chair_study_program' => 'Akuntansi',
-                'vice_name' => 'Clarissa Putri',
-                'vice_nim' => '2401014',
-                'vice_study_program' => 'Akuntansi',
                 'vision' => 'Menjadikan HIMA ASA sebagai rumah kolaborasi mahasiswa yang progresif, transparan, dan berdaya saing global.',
                 'mission' => "1. Digitalisasi layanan aspirasi dan bank materi akademik.\n2. Memperluas jejaring magang dan sertifikasi bersama mitra industri.\n3. Menguatkan solidaritas antarangkatan melalui program inklusif.",
                 'work_programs' => "- ASA Career & Internship Hub\n- Open Data Anggaran & Proker HIMA ASA\n- Festival Inovasi Mahasiswa Tahunan",
-                'biography' => 'Ardian aktif sebagai Koordinator Riset Mahasiswa dan Clarissa berpengalaman memimpin komunitas pengembang kampus.',
+                'biography' => 'Ardian aktif sebagai Koordinator Riset Mahasiswa Akuntansi.',
             ],
             [
                 'order_number' => 2,
@@ -384,13 +381,10 @@ class DatabaseSeeder extends Seeder
                 'chair_name' => 'Farhan Maulana',
                 'chair_nim' => '2401005',
                 'chair_study_program' => 'Akuntansi',
-                'vice_name' => 'Zahra Salsabila',
-                'vice_nim' => '2401029',
-                'vice_study_program' => 'Akuntansi',
                 'vision' => 'Mewujudkan HIMA ASA yang responsif terhadap kebutuhan mahasiswa serta unggul dalam karya ilmiah dan pengabdian.',
                 'mission' => "1. Mengoptimalkan posko advokasi akademik dan beasiswa mahasiswa.\n2. Mendampingi tim lomba mahasiswa secara terstruktur.\n3. Menggerakkan program pengabdian teknologi tepat guna.",
                 'work_programs' => "- Posko Advokasi & Beasiswa Cepat Tanggap\n- Inkubator Prestasi Nasional HIMA ASA\n- Desa Digital Berkelanjutan",
-                'biography' => 'Farhan dan Zahra berfokus pada penguatan prestasi mahasiswa serta pelayanan kesejahteraan akademik.',
+                'biography' => 'Farhan berfokus pada penguatan prestasi mahasiswa serta pelayanan kesejahteraan akademik.',
             ],
             [
                 'order_number' => 3,
@@ -398,13 +392,10 @@ class DatabaseSeeder extends Seeder
                 'chair_name' => 'Naufal Ramadhan',
                 'chair_nim' => '2401009',
                 'chair_study_program' => 'Akuntansi',
-                'vice_name' => 'Mutiara Lestari',
-                'vice_nim' => '2401041',
-                'vice_study_program' => 'Akuntansi',
                 'vision' => 'Membangun ekosistem HIMA ASA yang kreatif, kolaboratif, dan ramah bagi seluruh potensi mahasiswa.',
                 'mission' => "1. Menghadirkan ruang kreatif minat bakat seni, olahraga, dan teknologi.\n2. Membangun mentoring lintas angkatan untuk mahasiswa baru.\n3. Mengintegrasikan publikasi organisasi yang modern.",
                 'work_programs' => "- ASA Creative Space & Pekan Olahraga Seni\n- Kakak Asuh Akademik (ASA Buddy)\n- Podcast & Buletin Suara Mahasiswa",
-                'biography' => 'Naufal dan Mutiara aktif menggerakkan kegiatan lintas divisi dan forum mahasiswa.',
+                'biography' => 'Naufal aktif menggerakkan kegiatan lintas divisi dan forum mahasiswa.',
             ],
         ];
 
@@ -413,7 +404,6 @@ class DatabaseSeeder extends Seeder
                 ['election_period_id' => $period->id, 'order_number' => $c['order_number']],
                 array_merge($c, [
                     'chair_photo_path' => '/images/avatar-chair.svg',
-                    'vice_photo_path' => '/images/avatar-vice.svg',
                 ])
             );
         }

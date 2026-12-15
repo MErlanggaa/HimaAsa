@@ -27,34 +27,21 @@
                 <div>
                     <div class="bg-[#3E2723] text-white px-5 py-3 flex items-center justify-between">
                         <span class="font-extrabold">Nomor Urut {{ $candidate->order_number }}</span>
-                        <span class="text-xs text-amber-300">{{ $candidate->chair_nim }} / {{ $candidate->vice_nim }}</span>
+                        <span class="text-xs text-amber-300">{{ $candidate->chair_nim }}</span>
                     </div>
                     <div class="p-5 space-y-3">
-                        <div class="grid grid-cols-2 gap-3 text-center text-xs">
-                            <div>
-                                <div class="aspect-square rounded-xl bg-slate-100 overflow-hidden mb-1.5 flex items-center justify-center">
-                                    @if($candidate->chair_photo_url)
-                                        <img src="{{ $candidate->chair_photo_url }}" alt="{{ $candidate->chair_name }}" class="w-full h-full object-cover">
-                                    @else
-                                        <span class="font-bold text-[#3E2723]">{{ mb_substr($candidate->chair_name, 0, 2) }}</span>
-                                    @endif
-                                </div>
-                                <p class="font-bold text-[#3E2723]">{{ $candidate->chair_name }}</p>
-                                <p class="text-slate-500">Calon Ketua</p>
+                        <div class="text-center text-xs">
+                            <div class="w-32 h-32 mx-auto rounded-xl bg-slate-100 overflow-hidden mb-2 flex items-center justify-center">
+                                @if($candidate->chair_photo_url)
+                                    <img src="{{ $candidate->chair_photo_url }}" alt="{{ $candidate->chair_name }}" class="w-full h-full object-cover">
+                                @else
+                                    <span class="font-bold text-[#3E2723]">{{ mb_substr($candidate->chair_name, 0, 2) }}</span>
+                                @endif
                             </div>
-                            <div>
-                                <div class="aspect-square rounded-xl bg-slate-100 overflow-hidden mb-1.5 flex items-center justify-center">
-                                    @if($candidate->vice_photo_url)
-                                        <img src="{{ $candidate->vice_photo_url }}" alt="{{ $candidate->vice_name }}" class="w-full h-full object-cover">
-                                    @else
-                                        <span class="font-bold text-[#3E2723]">{{ mb_substr($candidate->vice_name, 0, 2) }}</span>
-                                    @endif
-                                </div>
-                                <p class="font-bold text-[#3E2723]">{{ $candidate->vice_name }}</p>
-                                <p class="text-slate-500">Calon Wakil Ketua</p>
-                            </div>
+                            <p class="font-bold text-sm text-[#3E2723]">{{ $candidate->chair_name }}</p>
+                            <p class="text-slate-500">Calon Ketua HIMA ASA</p>
                         </div>
-                        <p class="text-xs text-slate-600 line-clamp-2"><strong>Visi:</strong> {{ $candidate->vision }}</p>
+                        <p class="text-xs text-slate-600 line-clamp-2"><strong>Visi:</strong> {{ strip_tags($candidate->vision) }}</p>
                     </div>
                 </div>
                 <div class="px-5 pb-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">

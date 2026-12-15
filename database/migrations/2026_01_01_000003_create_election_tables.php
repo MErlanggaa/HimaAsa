@@ -36,10 +36,6 @@ return new class extends Migration
             $table->string('chair_nim', 32)->nullable();
             $table->string('chair_study_program', 120)->nullable();
             $table->string('chair_photo_path', 255)->nullable();
-            $table->string('vice_name', 160);
-            $table->string('vice_nim', 32)->nullable();
-            $table->string('vice_study_program', 120)->nullable();
-            $table->string('vice_photo_path', 255)->nullable();
             $table->longText('vision');
             $table->longText('mission');
             $table->longText('work_programs');

@@ -29,44 +29,24 @@
             <input type="text" name="pair_tagline" value="{{ old('pair_tagline', $candidate->pair_tagline) }}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-6 p-4 rounded-2xl bg-[#FAF7F2] border border-slate-200">
-            <div class="space-y-3">
-                <h3 class="font-bold text-sm text-[#3E2723]">Data Calon Ketua</h3>
+        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-slate-200 space-y-3">
+            <h3 class="font-bold text-sm text-[#3E2723]">Data Calon Ketua HIMA ASA</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Nama Ketua</label>
+                    <label class="block text-xs font-semibold mb-1">Nama Calon Ketua</label>
                     <input type="text" name="chair_name" required value="{{ old('chair_name', $candidate->chair_name) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">NIM Ketua</label>
+                    <label class="block text-xs font-semibold mb-1">NIM</label>
                     <input type="text" name="chair_nim" value="{{ old('chair_nim', $candidate->chair_nim) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Program Studi Ketua</label>
-                    <input type="text" name="chair_study_program" value="{{ old('chair_study_program', $candidate->chair_study_program) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <label class="block text-xs font-semibold mb-1">Program Studi</label>
+                    <input type="text" name="chair_study_program" value="{{ old('chair_study_program', $candidate->chair_study_program ?: 'Akuntansi') }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Foto Ketua</label>
+                    <label class="block text-xs font-semibold mb-1">Foto Calon Ketua</label>
                     <input type="file" name="chair_photo" accept="image/*" class="text-xs">
-                </div>
-            </div>
-
-            <div class="space-y-3">
-                <h3 class="font-bold text-sm text-[#3E2723]">Data Calon Wakil Ketua</h3>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Nama Wakil Ketua</label>
-                    <input type="text" name="vice_name" required value="{{ old('vice_name', $candidate->vice_name) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">NIM Wakil Ketua</label>
-                    <input type="text" name="vice_nim" value="{{ old('vice_nim', $candidate->vice_nim) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Program Studi Wakil</label>
-                    <input type="text" name="vice_study_program" value="{{ old('vice_study_program', $candidate->vice_study_program) }}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1">Foto Wakil Ketua</label>
-                    <input type="file" name="vice_photo" accept="image/*" class="text-xs">
                 </div>
             </div>
         </div>

@@ -49,15 +49,12 @@ class CandidateController extends Controller
         if ($request->hasFile('chair_photo')) {
             $data['chair_photo_path'] = $this->fileUploadService->uploadImage($request->file('chair_photo'), 'candidates');
         }
-        if ($request->hasFile('vice_photo')) {
-            $data['vice_photo_path'] = $this->fileUploadService->uploadImage($request->file('vice_photo'), 'candidates');
-        }
 
         $candidate = Candidate::create($data);
 
         AuditLogger::log(
             action: 'election.candidate_created',
-            description: "Pasangan calon #{$candidate->order_number} ({$candidate->chair_name} & {$candidate->vice_name}) ditambahkan",
+            description: "Calon Ketua #{$candidate->order_number} ({$candidate->chair_name}) ditambahkan",
             user: $request->user(),
             actorType: 'admin',
             subjectType: Candidate::class,
@@ -82,9 +79,6 @@ class CandidateController extends Controller
 
         if ($request->hasFile('chair_photo')) {
             $data['chair_photo_path'] = $this->fileUploadService->uploadImage($request->file('chair_photo'), 'candidates', $candidate->chair_photo_path);
-        }
-        if ($request->hasFile('vice_photo')) {
-            $data['vice_photo_path'] = $this->fileUploadService->uploadImage($request->file('vice_photo'), 'candidates', $candidate->vice_photo_path);
         }
 
         $candidate->update($data);
@@ -113,11 +107,10 @@ class CandidateController extends Controller
 
         $periodId = $candidate->election_period_id;
         $this->fileUploadService->deleteIfStored($candidate->chair_photo_path);
-        $this->fileUploadService->deleteIfStored($candidate->vice_photo_path);
 
         AuditLogger::log(
             action: 'election.candidate_deleted',
-            description: "Pasangan calon #{$candidate->order_number} ({$candidate->chair_name} & {$candidate->vice_name}) dihapus",
+            description: "Calon Ketua #{$candidate->order_number} ({$candidate->chair_name}) dihapus",
             user: $request->user(),
             actorType: 'admin',
             subjectType: Candidate::class,
@@ -151,17 +144,13 @@ class CandidateController extends Controller
             'chair_nim' => ['nullable', 'string', 'max:32'],
             'chair_study_program' => ['nullable', 'string', 'max:120'],
             'chair_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
-            'vice_name' => ['required', 'string', 'max:160'],
-            'vice_nim' => ['nullable', 'string', 'max:32'],
-            'vice_study_program' => ['nullable', 'string', 'max:120'],
-            'vice_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
             'vision' => ['required', 'string'],
             'mission' => ['required', 'string'],
             'work_programs' => ['required', 'string'],
             'biography' => ['nullable', 'string'],
         ]);
 
-        unset($validated['chair_photo'], $validated['vice_photo']);
+        unset($validated['chair_photo']);
 
         return $validated;
     }

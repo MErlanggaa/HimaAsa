@@ -76,7 +76,6 @@ class AdminRbacAndCrudTest extends TestCase
             'election_period_id' => $draftPeriod->id,
             'order_number' => 1,
             'chair_name' => 'Calon Uji',
-            'vice_name' => 'Wakil Uji',
             'vision' => 'Visi uji',
             'mission' => 'Misi uji',
             'work_programs' => 'Proker uji',

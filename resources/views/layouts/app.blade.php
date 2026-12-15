@@ -23,7 +23,7 @@
         <div class="bg-[#352119] text-[#F3EBDD] border-b border-[#C5A46D]/30 text-xs py-2 px-4">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 font-medium">
-                    <span class="inline-flex h-2 w-2 rounded-full bg-[#C5A46D] animate-pulse"></span>
+                    <span class="inline-flex h-2 w-2 rounded-full bg-[#C5A46D]"></span>
                     <span>{{ $currentElection->title }} sedang berlangsung.</span>
                 </div>
                 <a href="{{ route('voting.landing') }}" class="inline-flex items-center gap-1 font-bold text-[#E0C995] hover:text-white transition">
@@ -34,67 +34,69 @@
         </div>
     @endif
 
-    <header class="sticky top-0 z-40 bg-[#FCF9F3]/90 backdrop-blur-md border-b border-[#C5A46D]/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-4">
+    <header class="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
+        <div class="max-w-7xl mx-auto pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-[#C5A46D]/25 rounded-full shadow-sm px-4 sm:px-6">
+            <div class="flex items-center justify-between h-15 sm:h-16 gap-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                    <img src="{{ $logoUrl }}" alt="{{ $orgName }}" style="width: 36px; height: 36px;" class="w-9 h-9 rounded-full object-cover ring-1 ring-[#C5A46D]/60 shrink-0">
+                    <img src="{{ $logoUrl }}" alt="{{ $orgName }}" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-[#C5A46D]/50 shrink-0">
                     <div class="leading-tight">
                         <span class="block font-display text-sm sm:text-base font-extrabold tracking-tight text-[#352119]">{{ $orgName }}</span>
-                        <span class="hidden sm:block text-[10px] font-medium text-[#72503A]">{{ $orgSettings['cabinet_name'] ?? 'Kabinet Sinergi Asa' }}</span>
+                        <span class="hidden sm:block text-[10px] font-semibold text-[#72503A]">{{ $orgSettings['cabinet_name'] ?? 'Kabinet Sinergi Asa' }}</span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#493025]" aria-label="Navigasi Utama">
-                    <a href="{{ route('home') }}" class="py-1 border-b-2 transition {{ request()->routeIs('home') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">Beranda</a>
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-[#493025]" aria-label="Navigasi Utama">
+                    <a href="{{ route('home') }}" class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('home') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">Beranda</a>
 
                     <div class="relative group">
-                        <button type="button" class="inline-flex items-center gap-1 py-1 border-b-2 transition cursor-pointer {{ request()->routeIs('about', 'cabinet', 'divisions.*', 'programs.*') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">
+                        <button type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full transition cursor-pointer {{ request()->routeIs('about', 'cabinet', 'divisions.*', 'programs.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">
                             <span>Organisasi</span>
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                         </button>
-                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-48 z-50">
-                            <div class="bg-[#FCF9F3] border border-[#C5A46D]/35 rounded-xl shadow-lg py-1.5 text-sm">
-                                <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('about') ? 'font-bold text-[#352119]' : '' }}">Tentang Kami</a>
-                                <a href="{{ route('cabinet') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('cabinet') ? 'font-bold text-[#352119]' : '' }}">Kabinet</a>
-                                <a href="{{ route('divisions.index') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('divisions.*') ? 'font-bold text-[#352119]' : '' }}">Divisi</a>
-                                <a href="{{ route('programs.index') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('programs.*') ? 'font-bold text-[#352119]' : '' }}">Program Kerja</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-52 z-50">
+                            <div class="bg-white border-2 border-[#C5A46D]/30 rounded-2xl shadow-lg py-2 text-sm">
+                                <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('about') ? 'font-bold text-[#352119] bg-[#F3EBDD]/60' : '' }}">Tentang Kami</a>
+                                <a href="{{ route('cabinet') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('cabinet') ? 'font-bold text-[#352119] bg-[#F3EBDD]/60' : '' }}">Kabinet</a>
+                                <a href="{{ route('divisions.index') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('divisions.*') ? 'font-bold text-[#352119] bg-[#F3EBDD]/60' : '' }}">Divisi</a>
+                                <a href="{{ route('programs.index') }}" class="block px-4 py-2 hover:bg-[#F3EBDD] {{ request()->routeIs('programs.*') ? 'font-bold text-[#352119] bg-[#F3EBDD]/60' : '' }}">Program Kerja</a>
                             </div>
                         </div>
                     </div>
 
-                    <a href="{{ route('news.index') }}" class="py-1 border-b-2 transition {{ request()->routeIs('news.*') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">Berita</a>
-                    <a href="{{ route('gallery') }}" class="py-1 border-b-2 transition {{ request()->routeIs('gallery') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">Dokumentasi</a>
-                    <a href="{{ route('aspirations.index') }}" class="py-1 border-b-2 transition {{ request()->routeIs('aspirations.*') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">Aspirasi</a>
-                    <a href="{{ route('contact') }}" class="py-1 border-b-2 transition {{ request()->routeIs('contact') ? 'border-[#C5A46D] text-[#352119] font-bold' : 'border-transparent hover:text-[#352119]' }}">Kontak</a>
+                    <a href="{{ route('news.index') }}" class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('news.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">Berita</a>
+                    <a href="{{ route('gallery') }}" class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('gallery') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">Dokumentasi</a>
+                    <a href="{{ route('aspirations.index') }}" class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('aspirations.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">Aspirasi</a>
+                    <a href="{{ route('contact') }}" class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('contact') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'hover:bg-[#F3EBDD]/60 hover:text-[#352119]' }}">Kontak</a>
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('voting.landing') }}"
-                       class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#352119] bg-[#C5A46D] hover:bg-[#E0C995] transition whitespace-nowrap">
-                        <i data-lucide="vote" class="w-4 h-4 shrink-0"></i>
-                        <span>E-Voting</span>
-                    </a>
+                    @if($electionOpen)
+                        <a href="{{ route('voting.landing') }}"
+                           class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#FCF9F3] bg-[#352119] hover:bg-[#493025] transition whitespace-nowrap shadow-xs">
+                            <i data-lucide="vote" class="w-4 h-4 shrink-0 text-[#E0C995]"></i>
+                            <span>E-Voting</span>
+                        </a>
+                    @endif
 
                     <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-label="Buka menu navigasi"
-                            class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-[#C5A46D]/40 text-[#352119] hover:bg-[#F3EBDD]">
+                            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#C5A46D]/40 text-[#352119] hover:bg-[#F3EBDD] cursor-pointer">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
+        </div>
 
-            <div id="mobile-nav-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-[#C5A46D]/20">
-                <div class="grid grid-cols-2 gap-1 text-sm font-medium">
-                    <a href="{{ route('home') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('home') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Beranda</a>
-                    <a href="{{ route('about') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('about') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Tentang Kami</a>
-                    <a href="{{ route('cabinet') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('cabinet') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Kabinet</a>
-                    <a href="{{ route('divisions.index') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('divisions.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Divisi</a>
-                    <a href="{{ route('programs.index') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('programs.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Program Kerja</a>
-                    <a href="{{ route('news.index') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('news.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Berita</a>
-                    <a href="{{ route('gallery') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('gallery') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Dokumentasi</a>
-                    <a href="{{ route('aspirations.index') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('aspirations.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Aspirasi</a>
-                    <a href="{{ route('contact') }}" class="px-3 py-2 rounded-lg hover:bg-[#F3EBDD] {{ request()->routeIs('contact') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Kontak</a>
-                </div>
+        <div id="mobile-nav-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 pointer-events-auto bg-white border-2 border-[#C5A46D]/30 rounded-3xl shadow-lg p-3">
+            <div class="grid grid-cols-2 gap-1 text-sm font-semibold">
+                <a href="{{ route('home') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('home') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Beranda</a>
+                <a href="{{ route('about') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('about') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Tentang Kami</a>
+                <a href="{{ route('cabinet') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('cabinet') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Kabinet</a>
+                <a href="{{ route('divisions.index') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('divisions.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Divisi</a>
+                <a href="{{ route('programs.index') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('programs.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Program Kerja</a>
+                <a href="{{ route('news.index') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('news.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Berita</a>
+                <a href="{{ route('gallery') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('gallery') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Dokumentasi</a>
+                <a href="{{ route('aspirations.index') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('aspirations.*') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Aspirasi</a>
+                <a href="{{ route('contact') }}" class="px-3.5 py-2.5 rounded-xl hover:bg-[#F3EBDD] {{ request()->routeIs('contact') ? 'bg-[#F3EBDD] text-[#352119] font-bold' : 'text-[#493025]' }}">Kontak</a>
             </div>
         </div>
     </header>

@@ -40,7 +40,7 @@
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Konten Artikel</label>
-            <textarea name="content" rows="8" required class="summernote-editor">{{ old('content', $post->content) }}</textarea>
+            <textarea name="content" rows="8" class="summernote-editor">{{ old('content', $post->content) }}</textarea>
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Gambar Thumbnail</label>

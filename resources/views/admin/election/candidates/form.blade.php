@@ -53,15 +53,15 @@
 
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Visi</label>
-            <textarea name="vision" rows="3" required class="summernote-editor">{{ old('vision', $candidate->vision) }}</textarea>
+            <textarea name="vision" rows="3" class="summernote-editor">{{ old('vision', $candidate->vision) }}</textarea>
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Misi</label>
-            <textarea name="mission" rows="4" required class="summernote-editor">{{ old('mission', $candidate->mission) }}</textarea>
+            <textarea name="mission" rows="4" class="summernote-editor">{{ old('mission', $candidate->mission) }}</textarea>
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Program Kerja Unggulan</label>
-            <textarea name="work_programs" rows="4" required class="summernote-editor">{{ old('work_programs', $candidate->work_programs) }}</textarea>
+            <textarea name="work_programs" rows="4" class="summernote-editor">{{ old('work_programs', $candidate->work_programs) }}</textarea>
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Profil / Biografi Singkat Pasangan (Opsional)</label>

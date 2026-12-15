@@ -43,6 +43,12 @@
                    class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-[#FAF7F2]">
                     Export CSV
                 </a>
+                @if($summary['total'] > 0)
+                    <button type="button" data-modal-open="modal-delete-all-voters"
+                            class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer">
+                        Hapus Semua
+                    </button>
+                @endif
             </div>
         @endif
     </div>
@@ -232,6 +238,31 @@
             </div>
 
         @endforeach
+
+        {{-- Delete All Voters Modal --}}
+        <div id="modal-delete-all-voters" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-extrabold text-[#3E2723]">Hapus Semua Data Pemilih?</h3>
+                    <button type="button" data-modal-close="modal-delete-all-voters" class="text-slate-500 cursor-pointer">✕</button>
+                </div>
+                <p class="text-sm text-slate-600">
+                    Seluruh data pemilih pada periode <strong>{{ $selectedPeriod->title }}</strong> yang belum memberikan suara akan dihapus permanen.
+                </p>
+                <form action="{{ route('admin.election.voters.bulk-destroy') }}" method="POST" class="flex items-center justify-end gap-2 pt-2">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" name="delete_all" value="1">
+                    <input type="hidden" name="election_period_id" value="{{ $selectedPeriod->id }}">
+                    <button type="button" data-modal-close="modal-delete-all-voters" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 cursor-pointer">
+                        Ya, Hapus Semua
+                    </button>
+                </form>
+            </div>
+        </div>
 
         {{-- Bulk Delete Confirmation Modal --}}
         <div id="modal-bulk-delete-voters" class="hidden fixed inset-0 z-50 bg-slate-950/60 items-center justify-center p-4">

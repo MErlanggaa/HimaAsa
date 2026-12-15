@@ -54,7 +54,7 @@
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Lengkap</label>
-            <textarea name="description" rows="4" required class="summernote-editor">{{ old('description', $program->description) }}</textarea>
+            <textarea name="description" rows="4" class="summernote-editor">{{ old('description', $program->description) }}</textarea>
         </div>
         <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan & Catatan Dokumentasi</label>

@@ -190,6 +190,31 @@ class VoterController extends Controller
 
     public function bulkDestroy(Request $request): RedirectResponse
     {
+        if ($request->boolean('delete_all')) {
+            $validated = $request->validate([
+                'election_period_id' => ['required', 'integer', 'exists:election_periods,id'],
+            ]);
+
+            $query = Voter::where('election_period_id', $validated['election_period_id']);
+            $deletableCount = (clone $query)->where('has_voted', false)->count();
+            $skippedCount = (clone $query)->where('has_voted', true)->count();
+
+            if ($deletableCount === 0) {
+                return back()->withErrors([
+                    'voter' => 'Tidak ada pemilih yang dapat dihapus pada periode ini.',
+                ]);
+            }
+
+            (clone $query)->where('has_voted', false)->delete();
+
+            $message = "Berhasil menghapus {$deletableCount} data pemilih.";
+            if ($skippedCount > 0) {
+                $message .= " ({$skippedCount} pemilih yang sudah memilih tidak dihapus.)";
+            }
+
+            return back()->with('success', $message);
+        }
+
         $validated = $request->validate([
             'voter_ids' => ['required', 'array', 'min:1'],
             'voter_ids.*' => ['integer', 'exists:voters,id'],

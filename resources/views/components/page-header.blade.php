@@ -5,7 +5,7 @@
     'breadcrumb' => null,
 ])
 
-<section class="relative bg-[#FCF9F3] pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-[#C5A46D]/25">
+<section class="relative bg-[#FCF9F3] pt-14 pb-12 sm:pt-18 sm:pb-16 border-b border-[#C5A46D]/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div class="max-w-3xl mx-auto space-y-3">
             @if($eyebrow)

@@ -12,7 +12,7 @@
     @endphp
 
     {{-- 1. HERO (Split Asymmetric + Circular Emblem + Wave Divider) --}}
-    <section class="relative bg-[#FCF9F3] pt-10 pb-20 sm:pt-14 sm:pb-28 overflow-hidden">
+    <section class="relative bg-[#FCF9F3] pt-14 pb-24 sm:pt-20 sm:pb-32 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
@@ -46,16 +46,16 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div class="relative w-64 h-64 sm:w-76 sm:h-76 flex items-center justify-center">
-                        <div class="absolute inset-0 rounded-full bg-[#F3EBDD] border-2 border-[#C5A46D]/30"></div>
-                        <img src="{{ $logoUrl }}" alt="{{ $orgSettings['org_name'] ?? 'HIMA ASA' }}" width="260" height="260" fetchpriority="high"
-                             class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full object-cover border-4 border-white shadow-xl">
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+                    <div class="flex flex-col items-center">
+                        <div class="p-4 sm:p-5 rounded-full bg-[#F3EBDD] border-2 border-[#C5A46D]/35 shadow-sm">
+                            <img src="{{ $logoUrl }}" alt="{{ $orgSettings['org_name'] ?? 'HIMA ASA' }}" width="260" height="260" fetchpriority="high"
+                                 class="w-52 h-52 sm:w-64 sm:h-64 rounded-full object-cover border-4 border-white shadow-lg">
+                        </div>
 
-                        <div class="absolute -bottom-3 -left-3 sm:left-0 bg-white border-2 border-[#352119] rounded-2xl px-4 py-3 shadow-[4px_4px_0px_0px_#352119]">
+                        <div class="mt-4 bg-white border-2 border-[#352119] rounded-2xl px-5 py-3 shadow-[4px_4px_0px_0px_#352119] text-center">
                             <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#72503A]">Kabinet Aktif</p>
-                            <p class="font-display text-sm font-extrabold text-[#352119]">{{ $orgSettings['cabinet_name'] ?? 'Kabinet Sinergi Asa' }}</p>
-                            <p class="text-[11px] font-semibold text-[#72503A]">Periode {{ $orgSettings['cabinet_period'] ?? '2026/2027' }}</p>
+                            <p class="font-display text-sm font-extrabold text-[#352119]">{{ $orgSettings['cabinet_name'] ?? 'Kabinet Sinergi Asa' }} · {{ $orgSettings['cabinet_period'] ?? '2026/2027' }}</p>
                         </div>
                     </div>
                 </div>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-            <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16" preserveAspectRatio="none">
+            <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-18" preserveAspectRatio="none">
                 <path d="M0 32C240 72 480 72 720 40C960 8 1200 8 1440 44V72H0V32Z" fill="#F3EBDD"/>
             </svg>
         </div>

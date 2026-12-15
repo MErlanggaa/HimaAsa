@@ -66,6 +66,13 @@
         <form method="GET" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3">
             <input type="hidden" name="period_id" value="{{ $selectedPeriod->id }}">
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari NIM, nama, atau prodi..." class="flex-1 min-w-52 rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            <select name="batch_year" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="">Semua Angkatan / Status</option>
+                <option value="Dosen" @selected(request('batch_year') === 'Dosen')>Dosen / Staf</option>
+                @foreach(['2021', '2022', '2023', '2024', '2025', '2026', '2027'] as $yr)
+                    <option value="{{ $yr }}" @selected(request('batch_year') === $yr)>Angkatan {{ $yr }}</option>
+                @endforeach
+            </select>
             <select name="eligibility" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
                 <option value="">Semua Kelayakan</option>
                 <option value="eligible" @selected(request('eligibility') === 'eligible')>Memenuhi Syarat</option>
@@ -93,7 +100,7 @@
             <table class="w-full text-sm text-left">
                 <thead class="bg-[#FAF7F2] text-xs uppercase text-slate-500 border-b border-slate-200">
                     <tr>
-                        <th class="px-4 py-3">NIM</th>
+                        <th class="px-4 py-3">NIM / NIDN</th>
                         <th class="px-4 py-3">Nama</th>
                         <th class="px-4 py-3">Program Studi</th>
                         <th class="px-4 py-3">Status Verifikasi</th>
@@ -107,7 +114,15 @@
                             <td class="px-4 py-3 font-mono font-bold text-[#3E2723]">{{ $voter->nim }}</td>
                             <td class="px-4 py-3">
                                 <p class="font-semibold">{{ $voter->name }}</p>
-                                <p class="text-[11px] text-slate-500">{{ $voter->batch_year ? 'Angkatan ' . $voter->batch_year : '-' }}</p>
+                                <p class="text-[11px] text-slate-500">
+                                    @if($voter->batch_year === 'Dosen')
+                                        Dosen / Staf
+                                    @elseif($voter->batch_year)
+                                        Angkatan {{ $voter->batch_year }}
+                                    @else
+                                        -
+                                    @endif
+                                </p>
                             </td>
                             <td class="px-4 py-3">{{ $voter->study_program }}</td>
                             <td class="px-4 py-3">
@@ -158,12 +173,21 @@
                         @csrf @method('PUT')
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold mb-1">NIM</label>
+                                <label class="block text-xs font-bold mb-1">NIM / NIDN</label>
                                 <input type="text" name="nim" required value="{{ $voter->nim }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold mb-1">Angkatan</label>
-                                <input type="text" name="batch_year" value="{{ $voter->batch_year }}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                                <label class="block text-xs font-bold mb-1">Angkatan / Status</label>
+                                <select name="batch_year" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                                    <option value="">Pilih Angkatan / Status</option>
+                                    <option value="Dosen" @selected($voter->batch_year === 'Dosen')>Dosen / Staf</option>
+                                    @foreach(['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027'] as $yr)
+                                        <option value="{{ $yr }}" @selected((string) $voter->batch_year === $yr)>{{ $yr }}</option>
+                                    @endforeach
+                                    @if($voter->batch_year && $voter->batch_year !== 'Dosen' && !in_array((string) $voter->batch_year, ['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027']))
+                                        <option value="{{ $voter->batch_year }}" selected>{{ $voter->batch_year }}</option>
+                                    @endif
+                                </select>
                             </div>
                         </div>
                         <div>
@@ -197,12 +221,18 @@
                     <input type="hidden" name="election_period_id" value="{{ $selectedPeriod->id }}">
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold mb-1">NIM</label>
+                            <label class="block text-xs font-bold mb-1">NIM / NIDN</label>
                             <input type="text" name="nim" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1">Angkatan</label>
-                            <input type="text" name="batch_year" placeholder="2024" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            <label class="block text-xs font-bold mb-1">Angkatan / Status</label>
+                            <select name="batch_year" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                                <option value="">Pilih Angkatan / Status</option>
+                                <option value="Dosen">Dosen / Staf</option>
+                                @foreach(['2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027'] as $yr)
+                                    <option value="{{ $yr }}">{{ $yr }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
                     <div>
@@ -211,7 +241,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold mb-1">Program Studi</label>
-                        <input type="text" name="study_program" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        <input type="text" name="study_program" required value="Akuntansi" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold mb-1">Email (Opsional)</label>

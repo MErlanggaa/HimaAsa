@@ -49,7 +49,7 @@ class OrganizationSettingController extends Controller
             'linkedin_url' => ['nullable', 'url', 'max:255'],
             'footer_text' => ['nullable', 'string', 'max:500'],
             'copyright_text' => ['nullable', 'string', 'max:255'],
-            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,svg', 'max:8192'],
         ]);
 
         $groups = [

@@ -92,7 +92,7 @@ class CabinetMemberController extends Controller
             'instagram' => ['nullable', 'string', 'max:120'],
             'linkedin' => ['nullable', 'string', 'max:160'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
         unset($validated['photo']);

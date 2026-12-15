@@ -143,7 +143,7 @@ class CandidateController extends Controller
             'chair_name' => ['required', 'string', 'max:160'],
             'chair_nim' => ['nullable', 'string', 'max:32'],
             'chair_study_program' => ['nullable', 'string', 'max:120'],
-            'chair_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'chair_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
             'vision' => ['required', 'string'],
             'mission' => ['required', 'string'],
             'work_programs' => ['required', 'string'],

@@ -88,7 +88,7 @@ class WorkProgramController extends Controller
             'location' => ['nullable', 'string', 'max:191'],
             'documentation_notes' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
         unset($validated['cover']);

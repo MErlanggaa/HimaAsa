@@ -78,7 +78,7 @@ class DivisionController extends Controller
             'focus_areas_text' => ['nullable', 'string'],
             'icon' => ['nullable', 'string', 'max:64'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
         $slug = Str::slug($validated['name']);
